@@ -58,10 +58,10 @@ pipeline{
                           --namespace monitoring --create-namespace
 
                         echo "Updating image tag in deployment.yaml.."
-                        sed -i "s|ECR_URI:latest|${REPOSITORY_URI}:${IMAGE_TAG}|g" K8s/deployment.yaml
+                        sed -i "s|ECR_URI:latest|${REPOSITORY_URI}:${IMAGE_TAG}|g" k8s/deployment.yaml
 
                         echo "Applying Kubernetes manifests..."
-                        kubectl apply -f K8s/
+                        kubectl apply -f k8s/
 
                         echo "Verifying rollout..."
                         kubectl rollout status deployment/node-app
