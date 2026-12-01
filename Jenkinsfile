@@ -14,6 +14,23 @@ pipeline{
                 checkout scm
             }
         }
+         stage('SonarCloud Scan') {
+            steps {
+                withCredentials([string(credentialsId: 'SONAR_TOKEN', variable: 'SONAR_TOKEN')]) {
+                    sh '''
+                    docker run --rm \
+                    -e SONAR_TOKEN=$SONAR_TOKEN \
+                    -v $(pwd):/usr/src \
+                    sonarsource/sonar-scanner-cli \
+                    -Dsonar.projectKey=mytech365_sonacloudscan \
+                    -Dsonar.organization=mytech365 \
+                    -Dsonar.sources=. \
+                    -Dsonar.host.url=https://sonarcloud.io
+                    '''
+                }
+            }
+        }
+         
          stage ('Login to ECR'){
             steps {
                 withCredentials([aws(credentialsId: 'AWS-ECR-CRED', accessKeyVariable: 'AWS_ACCESS_KEY_ID', secretKeyVariable: 'AWS_SECRET_ACCESS_KEY')]) {
