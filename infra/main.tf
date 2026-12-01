@@ -147,6 +147,21 @@ resource "aws_security_group" "tech365-sg" {
         protocol= "tcp"
         cidr_blocks = ["0.0.0.0/0"]
     }
+    ingress {
+        description = "prometheus"
+        from_port = 9090
+        to_port = 9090
+        protocol= "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+    }
+    ingress {
+        description = "Nodeport"
+        from_port = 9100
+        to_port = 9100
+        protocol= "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+    }
+    
 
     egress {
         from_port = 0
@@ -182,7 +197,7 @@ resource "aws_instance" "jenkins-server" {
   instance_type = var.instance_type
   key_name = var.key_name
   vpc_security_group_ids = [aws_security_group.tech365-sg.id]
-  subnet_id = aws_subnet.public-subnet[*].id
+  subnet_id = aws_subnet.public-subnet[0].id
 
     root_block_device {
         volume_size = 30

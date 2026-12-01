@@ -108,8 +108,14 @@ resource "aws_eks_node_group" "default" {
 
   subnet_ids = aws_subnet.private-subnet[*].id     # always private subnets
 
+  # remote access to worker
+   remote_access {
+    ec2_ssh_key               = var.key_name
+    source_security_group_ids = [aws_security_group.tech365-sg.id]
+  }
+
   scaling_config {
-    desired_size = 2
+    desired_size = 1
     max_size     = 3
     min_size     = 1
   }

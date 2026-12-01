@@ -13,3 +13,7 @@ output "cluster_ca" {
 output "cluster_name" {
   value = aws_eks_cluster.this.name
 }
+
+output "instance_ip"{
+  value = aws_instance.jenkins-server.public_ip
+}
